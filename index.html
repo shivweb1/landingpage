@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Sports Highlights & Awareness</title>
+  <meta name="description" content="Stay updated with cricket highlights, sports updates, match information and sports awareness.">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background: #f5f7fb;
+      color: #172033;
+      line-height: 1.6;
+    }
+
+    a {
+      text-decoration: none;
+    }
+
+    /* HEADER */
+    header {
+      background: #ffffff;
+      border-bottom: 1px solid #e8ebf1;
+    }
+
+    .navbar {
+      max-width: 1100px;
+      margin: auto;
+      padding: 18px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo {
+      font-size: 21px;
+      font-weight: 800;
+      color: #172033;
+    }
+
+    .nav-btn {
+      background: #16a34a;
+      color: #ffffff;
+      padding: 10px 18px;
+      border-radius: 7px;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    /* HERO */
+    .hero {
+      background: linear-gradient(135deg, #172033 0%, #263754 100%);
+      color: #ffffff;
+      padding: 90px 20px;
+    }
+
+    .hero-content {
+      max-width: 1100px;
+      margin: auto;
+      text-align: center;
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(255,255,255,0.10);
+      border: 1px solid rgba(255,255,255,0.18);
+      padding: 7px 15px;
+      border-radius: 50px;
+      font-size: 13px;
+      margin-bottom: 22px;
+    }
+
+    .hero h1 {
+      max-width: 800px;
+      margin: auto;
+      font-size: 52px;
+      line-height: 1.15;
+      font-weight: 800;
+    }
+
+    .hero p {
+      max-width: 650px;
+      margin: 22px auto 32px;
+      color: #d8deea;
+      font-size: 18px;
+    }
+
+    .whatsapp-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      background: #22c55e;
+      color: #ffffff;
+      padding: 15px 28px;
+      border-radius: 8px;
+      font-size: 16px;
+      font-weight: 700;
+      transition: 0.2s ease;
+      box-shadow: 0 8px 25px rgba(34,197,94,0.25);
+    }
+
+    .whatsapp-btn:hover {
+      transform: translateY(-2px);
+      background: #16a34a;
+    }
+
+    /* CONTENT */
+    .section {
+      padding: 70px 20px;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: auto;
+    }
+
+    .section-heading {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    .section-heading h2 {
+      font-size: 34px;
+      margin-bottom: 10px;
+    }
+
+    .section-heading p {
+      color: #697386;
+      font-size: 16px;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .card {
+      background: #ffffff;
+      border: 1px solid #e7eaf0;
+      border-radius: 12px;
+      padding: 30px 25px;
+      text-align: center;
+      transition: 0.2s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 30px rgba(23,32,51,0.08);
+    }
+
+    .icon {
+      width: 58px;
+      height: 58px;
+      margin: 0 auto 18px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #eef7f1;
+      font-size: 27px;
+    }
+
+    .card h3 {
+      font-size: 20px;
+      margin-bottom: 10px;
+    }
+
+    .card p {
+      color: #697386;
+      font-size: 15px;
+    }
+
+    /* CTA */
+    .cta {
+      padding: 70px 20px;
+      background: #ffffff;
+      text-align: center;
+      border-top: 1px solid #e8ebf1;
+    }
+
+    .cta h2 {
+      font-size: 34px;
+      margin-bottom: 12px;
+    }
+
+    .cta p {
+      color: #697386;
+      max-width: 600px;
+      margin: 0 auto 28px;
+    }
+
+    /* PRIVACY */
+    .privacy {
+      padding: 45px 20px;
+      background: #f5f7fb;
+    }
+
+    .privacy-box {
+      max-width: 850px;
+      margin: auto;
+      background: #ffffff;
+      border: 1px solid #e7eaf0;
+      border-radius: 10px;
+      padding: 25px;
+      text-align: center;
+    }
+
+    .privacy-box h3 {
+      margin-bottom: 8px;
+      font-size: 20px;
+    }
+
+    .privacy-box p {
+      color: #697386;
+      font-size: 14px;
+    }
+
+    /* FOOTER */
+    footer {
+      background: #111827;
+      color: #aeb7c5;
+      text-align: center;
+      padding: 25px 20px;
+      font-size: 13px;
+    }
+
+    /* MOBILE */
+    @media (max-width: 768px) {
+
+      .hero {
+        padding: 70px 20px;
+      }
+
+      .hero h1 {
+        font-size: 38px;
+      }
+
+      .hero p {
+        font-size: 16px;
+      }
+
+      .cards {
+        grid-template-columns: 1fr;
+      }
+
+      .section-heading h2,
+      .cta h2 {
+        font-size: 28px;
+      }
+
+      .nav-btn {
+        padding: 9px 13px;
+        font-size: 13px;
+      }
+    }
+
+    @media (max-width: 450px) {
+
+      .navbar {
+        padding: 15px;
+      }
+
+      .logo {
+        font-size: 18px;
+      }
+
+      .hero h1 {
+        font-size: 32px;
+      }
+
+      .whatsapp-btn {
+        width: 100%;
+        justify-content: center;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <div class="navbar">
+
+      <div class="logo">
+        Sports Highlights
+      </div>
+
+      <a
+        class="nav-btn"
+        href="https://api.whatsapp.com/send/?phone=919216485949&text=join+whtsapp&type=phone_number&app_absent=0"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        Join WhatsApp
+      </a>
+
+    </div>
+  </header>
+
+
+  <!-- HERO -->
+  <section class="hero">
+
+    <div class="hero-content">
+
+      <span class="badge">
+        🏏 Cricket & Sports Updates
+      </span>
+
+      <h1>
+        Stay Updated With Sports Highlights
+      </h1>
+
+      <p>
+        Get cricket highlights, sports updates, match information
+        and useful sports awareness content directly through WhatsApp.
+      </p>
+
+      <a
+        class="whatsapp-btn"
+        href="https://api.whatsapp.com/send/?phone=919216485949&text=join+whtsapp&type=phone_number&app_absent=0"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        <span>💬</span>
+        Join on WhatsApp
+      </a>
+
+    </div>
+
+  </section>
+
+
+  <!-- SPORTS INFORMATION -->
+  <section class="section">
+
+    <div class="container">
+
+      <div class="section-heading">
+        <h2>What You'll Get</h2>
+        <p>
+          Simple and useful sports information delivered directly to you.
+        </p>
+      </div>
+
+
+      <div class="cards">
+
+        <div class="card">
+
+          <div class="icon">
+            🏏
+          </div>
+
+          <h3>
+            Cricket Highlights
+          </h3>
+
+          <p>
+            Stay informed about important cricket moments,
+            match highlights and notable updates.
+          </p>
+
+        </div>
+
+
+        <div class="card">
+
+          <div class="icon">
+            📢
+          </div>
+
+          <h3>
+            Sports Awareness
+          </h3>
+
+          <p>
+            Receive useful information about cricket,
+            tournaments, teams and players.
+          </p>
+
+        </div>
+
+
+        <div class="card">
+
+          <div class="icon">
+            📅
+          </div>
+
+          <h3>
+            Match Updates
+          </h3>
+
+          <p>
+            Get information about upcoming matches,
+            schedules and important sporting events.
+          </p>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- CTA -->
+  <section class="cta">
+
+    <div class="container">
+
+      <h2>
+        Want Sports Updates?
+      </h2>
+
+      <p>
+        Join our WhatsApp and stay connected with cricket highlights,
+        sports information and awareness updates.
+      </p>
+
+      <a
+        class="whatsapp-btn"
+        href="https://api.whatsapp.com/send/?phone=919216485949&text=join+whtsapp&type=phone_number&app_absent=0"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        <span>💬</span>
+        Join WhatsApp
+      </a>
+
+    </div>
+
+  </section>
+
+
+  <!-- PRIVACY POLICY -->
+  <section class="privacy">
+
+    <div class="privacy-box">
+
+      <h3>
+        Privacy Policy
+      </h3>
+
+      <p>
+        We will use your information only to provide you with
+        sports information and updates. Your information will
+        not be shared with any other person or organization.
+      </p>
+
+    </div>
+
+  </section>
+
+
+  <!-- FOOTER -->
+  <footer>
+
+    © 2026 Sports Highlights. All Rights Reserved.
+
+  </footer>
+
+</body>
+</html>
